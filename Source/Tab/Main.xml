@@ -1,0 +1,248 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <!-- Main Sniper Tab - 3.3.5a Compatible -->
+  
+  <Frame name="PointBlankSniperTabFrameTemplate" virtual="true" hidden="true">
+    <Size x="650" y="450"/>
+    <Anchors>
+      <Anchor point="TOPLEFT" x="15" y="-85"/>
+    </Anchors>
+    <Scripts>
+      <OnLoad>
+        if PointBlankSniperTabFrameMixin then
+          for k, v in pairs(PointBlankSniperTabFrameMixin) do
+            self[k] = v
+          end
+        end
+        if self.OnLoad then self:OnLoad() end
+      </OnLoad>
+      <OnShow>
+        if self.OnShow then self:OnShow() end
+      </OnShow>
+      <OnHide>
+        if self.OnHide then self:OnHide() end
+      </OnHide>
+    </Scripts>
+    
+    <Layers>
+      <Layer level="BACKGROUND">
+        <Texture setAllPoints="true">
+          <Color r="0.05" g="0.05" b="0.05" a="0.9"/>
+        </Texture>
+      </Layer>
+    </Layers>
+    
+    <Frames>
+      <!-- Row 1: Title -->
+      <Frame>
+        <Size x="600" y="20"/>
+        <Anchors>
+          <Anchor point="TOPLEFT" x="10" y="-5"/>
+        </Anchors>
+        <Layers>
+          <Layer level="ARTWORK">
+            <FontString inherits="GameFontNormalLarge" text="Point Blank Sniper">
+              <Anchors>
+                <Anchor point="LEFT"/>
+              </Anchors>
+            </FontString>
+          </Layer>
+        </Layers>
+      </Frame>
+      
+      <!-- Row 2: Search Input -->
+      <Frame>
+        <Size x="600" y="25"/>
+        <Anchors>
+          <Anchor point="TOPLEFT" x="10" y="-30"/>
+        </Anchors>
+        <Layers>
+          <Layer level="ARTWORK">
+            <FontString inherits="GameFontNormalSmall" text="Add item:">
+              <Anchors>
+                <Anchor point="LEFT" x="0" y="0"/>
+              </Anchors>
+            </FontString>
+          </Layer>
+        </Layers>
+        <Frames>
+          <EditBox parentKey="SearchInput" name="$parentSearchInput" autoFocus="false" inherits="InputBoxTemplate">
+            <Size x="180" y="20"/>
+            <Anchors>
+              <Anchor point="LEFT" x="55" y="0"/>
+            </Anchors>
+            <Scripts>
+              <OnEnterPressed>
+                local main = self:GetParent():GetParent()
+                if main.AddSearchTerm then
+                  main:AddSearchTerm(self:GetText())
+                  self:SetText("")
+                end
+                self:ClearFocus()
+              </OnEnterPressed>
+              <OnEscapePressed>
+                self:ClearFocus()
+              </OnEscapePressed>
+            </Scripts>
+          </EditBox>
+          
+          <Button parentKey="AddButton" inherits="UIPanelButtonTemplate" text="Add">
+            <Size x="45" y="21"/>
+            <Anchors>
+              <Anchor point="LEFT" x="240" y="0"/>
+            </Anchors>
+            <Scripts>
+              <OnClick>
+                local main = self:GetParent():GetParent()
+                local input = main.SearchInput or self:GetParent().SearchInput
+                if main.AddSearchTerm and input then
+                  main:AddSearchTerm(input:GetText())
+                  input:SetText("")
+                end
+              </OnClick>
+            </Scripts>
+          </Button>
+          
+          <Button parentKey="ClearButton" inherits="UIPanelButtonTemplate" text="Clear All">
+            <Size x="60" y="21"/>
+            <Anchors>
+              <Anchor point="LEFT" x="290" y="0"/>
+            </Anchors>
+            <Scripts>
+              <OnClick>
+                local main = self:GetParent():GetParent()
+                if main.ClearSearchTerms then
+                  main:ClearSearchTerms()
+                end
+              </OnClick>
+            </Scripts>
+          </Button>
+        </Frames>
+      </Frame>
+      
+      <!-- Row 3: Current Search Terms Display -->
+      <Frame>
+        <Size x="600" y="30"/>
+        <Anchors>
+          <Anchor point="TOPLEFT" x="10" y="-55"/>
+        </Anchors>
+        <Layers>
+          <Layer level="ARTWORK">
+            <FontString parentKey="SearchTermsLabel" name="$parentSearchTermsLabel" inherits="GameFontHighlightSmall" justifyH="LEFT" text="Searching for: (none)">
+              <Size x="590" y="30"/>
+              <Anchors>
+                <Anchor point="TOPLEFT"/>
+              </Anchors>
+            </FontString>
+          </Layer>
+        </Layers>
+      </Frame>
+      
+      <!-- Row 4: Control Buttons -->
+      <Frame>
+        <Size x="600" y="25"/>
+        <Anchors>
+          <Anchor point="TOPLEFT" x="10" y="-90"/>
+        </Anchors>
+        <Frames>
+          <Button parentKey="StartButton" inherits="UIPanelButtonTemplate" text="Start Scan">
+            <Size x="80" y="22"/>
+            <Anchors>
+              <Anchor point="LEFT" x="0" y="0"/>
+            </Anchors>
+            <Scripts>
+              <OnClick>
+                local main = self:GetParent():GetParent()
+                if main.StartButtonClicked then
+                  main:StartButtonClicked()
+                end
+              </OnClick>
+            </Scripts>
+          </Button>
+          
+          <Button parentKey="StopButton" inherits="UIPanelButtonTemplate" text="Stop">
+            <Size x="50" y="22"/>
+            <Anchors>
+              <Anchor point="LEFT" x="85" y="0"/>
+            </Anchors>
+            <Scripts>
+              <OnClick>
+                local main = self:GetParent():GetParent()
+                if main.Stop then
+                  main:Stop()
+                end
+              </OnClick>
+            </Scripts>
+          </Button>
+          
+          <!-- Bounty Scan Button - Scans all bounty items on AH -->
+          <Button parentKey="BountyScanButton" inherits="UIPanelButtonTemplate" text="Bounties">
+            <Size x="70" y="22"/>
+            <Anchors>
+              <Anchor point="LEFT" x="145" y="0"/>
+            </Anchors>
+            <Scripts>
+              <OnClick>
+                if PointBlankSniper.Bounty and PointBlankSniper.Bounty.Scan then
+                  PointBlankSniper.Bounty.Scan:StartScan()
+                else
+                  print("|cffff0000[PBS]|r Bounty module not loaded!")
+                end
+              </OnClick>
+              <OnEnter>
+                GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT")
+                GameTooltip:AddLine("Bounty Scan", 1, 1, 1)
+                GameTooltip:AddLine("Load ALL bounty items and scan the AH.", 1, 0.82, 0, true)
+                GameTooltip:AddLine("Filters to exact bounty item IDs only.", 0.5, 0.5, 0.5, true)
+                GameTooltip:Show()
+              </OnEnter>
+              <OnLeave>
+                GameTooltip:Hide()
+              </OnLeave>
+            </Scripts>
+          </Button>
+        </Frames>
+        <Layers>
+          <Layer level="ARTWORK">
+            <FontString parentKey="StatusText" name="$parentStatusText" inherits="GameFontNormal" justifyH="LEFT" text="Ready - Click Start Scan">
+              <Anchors>
+                <Anchor point="LEFT" x="300" y="0"/>
+              </Anchors>
+            </FontString>
+          </Layer>
+        </Layers>
+      </Frame>
+      
+      <!-- Results Section Header -->
+      <Frame>
+        <Size x="600" y="20"/>
+        <Anchors>
+          <Anchor point="TOPLEFT" x="10" y="-115"/>
+        </Anchors>
+        <Layers>
+          <Layer level="ARTWORK">
+            <FontString inherits="GameFontNormal" text="Results:">
+              <Anchors>
+                <Anchor point="LEFT"/>
+              </Anchors>
+            </FontString>
+          </Layer>
+        </Layers>
+      </Frame>
+      
+      <!-- Results List Container -->
+      <Frame parentKey="ResultsList" name="$parentResultsList">
+        <Size x="600" y="300"/>
+        <Anchors>
+          <Anchor point="TOPLEFT" x="10" y="-135"/>
+        </Anchors>
+        <Layers>
+          <Layer level="BACKGROUND">
+            <Texture setAllPoints="true">
+              <Color r="0.1" g="0.1" b="0.1" a="0.8"/>
+            </Texture>
+          </Layer>
+        </Layers>
+      </Frame>
+    </Frames>
+  </Frame>
+</Ui>

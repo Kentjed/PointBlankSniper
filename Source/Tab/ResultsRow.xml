@@ -1,0 +1,42 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <!-- Results Row Template - 3.3.5a compatible -->
+  <Button name="PointBlankSniperResultsRowTemplate" virtual="true" enableMouse="true">
+    <Size x="0" y="22"/>
+    <Scripts>
+      <OnLoad>
+        -- Apply mixin manually for 3.3.5a
+        if PointBlankSniperResultsRowMixin then
+          for k, v in pairs(PointBlankSniperResultsRowMixin) do
+            self[k] = v
+          end
+        end
+        if self.OnLoad then self:OnLoad() end
+      </OnLoad>
+      <OnClick>
+        if self.OnClick then self:OnClick(button) end
+      </OnClick>
+      <OnEnter>
+        if self.OnEnter then self:OnEnter() end
+      </OnEnter>
+      <OnLeave>
+        if self.OnLeave then self:OnLeave() end
+      </OnLeave>
+    </Scripts>
+    <Layers>
+      <Layer level="BACKGROUND">
+        <!-- Simple stripe texture instead of atlas -->
+        <Texture parentKey="NormalTexture" setAllPoints="true">
+          <Color r="0.1" g="0.1" b="0.15" a="0.5"/>
+        </Texture>
+      </Layer>
+      <Layer level="HIGHLIGHT">
+        <Texture parentKey="SelectedHighlight" setAllPoints="true" alphaMode="ADD" hidden="true">
+          <Color r="1" g="0.8" b="0" a="0.3"/>
+        </Texture>
+      </Layer>
+    </Layers>
+    <HighlightTexture alphaMode="ADD">
+      <Color r="0.3" g="0.3" b="0.5" a="0.5"/>
+    </HighlightTexture>
+  </Button>
+</Ui>

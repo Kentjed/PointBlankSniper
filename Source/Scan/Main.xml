@@ -1,0 +1,43 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <!-- Scanner Frame Templates - 3.3.5a compatible -->
+  
+  <Frame name="PointBlankSniperListScannerNameCacheTemplate" virtual="true">
+    <Scripts>
+      <OnLoad>
+        -- Apply mixin
+        if PointBlankSniperListScannerNameCacheMixin then
+          for k, v in pairs(PointBlankSniperListScannerNameCacheMixin) do
+            self[k] = v
+          end
+        end
+        if self.OnLoad then self:OnLoad() end
+      </OnLoad>
+      <OnHide>
+        if self.OnHide then self:OnHide() end
+      </OnHide>
+      <OnEvent>
+        if self.OnEvent then self:OnEvent(event, ...) end
+      </OnEvent>
+    </Scripts>
+  </Frame>
+
+  <Frame name="PointBlankSniperListScannerKeyCacheTemplate" virtual="true">
+    <Scripts>
+      <OnLoad>
+        -- Apply mixin
+        if PointBlankSniperListScannerKeyCacheMixin then
+          for k, v in pairs(PointBlankSniperListScannerKeyCacheMixin) do
+            self[k] = v
+          end
+        end
+        if self.OnLoad then self:OnLoad() end
+      </OnLoad>
+      <OnHide>
+        if self.OnHide then self:OnHide() end
+      </OnHide>
+      <OnEvent>
+        if self.OnEvent then self:OnEvent(event, ...) end
+      </OnEvent>
+    </Scripts>
+  </Frame>
+</Ui>

@@ -1,0 +1,100 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <!-- Config Basic Options Frame - 3.3.5a compatible -->
+  <Frame name="PointBlankSniperConfigBasicOptionsFrame" hidden="true">
+    <Size x="400" y="500"/>
+    <Scripts>
+      <OnLoad>
+        if PointBlankSniperConfigBasicOptionsFrameMixin then
+          for k, v in pairs(PointBlankSniperConfigBasicOptionsFrameMixin) do
+            self[k] = v
+          end
+        end
+        if self.OnLoad then self:OnLoad() end
+      </OnLoad>
+      <OnShow>
+        if self.OnShow then self:OnShow() end
+      </OnShow>
+      <OnHide>
+        if self.Save then self:Save() end
+      </OnHide>
+    </Scripts>
+    
+    <Layers>
+      <Layer level="ARTWORK">
+        <FontString inherits="GameFontNormalLarge" text="Point Blank Sniper">
+          <Anchors>
+            <Anchor point="TOPLEFT" x="16" y="-16"/>
+          </Anchors>
+        </FontString>
+      </Layer>
+    </Layers>
+    
+    <Frames>
+      <CheckButton parentKey="UseBleep" name="$parentUseBleep" inherits="OptionsCheckButtonTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" x="20" y="-60"/>
+        </Anchors>
+        <Scripts>
+          <OnLoad>
+            _G[self:GetName() .. "Text"]:SetText("Play sound on match")
+          </OnLoad>
+        </Scripts>
+      </CheckButton>
+      
+      <CheckButton parentKey="UseFlash" name="$parentUseFlash" inherits="OptionsCheckButtonTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.UseBleep" y="-4"/>
+        </Anchors>
+        <Scripts>
+          <OnLoad>
+            _G[self:GetName() .. "Text"]:SetText("Flash taskbar icon")
+          </OnLoad>
+        </Scripts>
+      </CheckButton>
+      
+      <CheckButton parentKey="CarryOnAfterResult" name="$parentCarryOn" inherits="OptionsCheckButtonTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.UseFlash" y="-4"/>
+        </Anchors>
+        <Scripts>
+          <OnLoad>
+            _G[self:GetName() .. "Text"]:SetText("Continue scanning after finding match")
+          </OnLoad>
+        </Scripts>
+      </CheckButton>
+      
+      <CheckButton parentKey="HighlightNewResults" name="$parentHighlight" inherits="OptionsCheckButtonTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.CarryOnAfterResult" y="-4"/>
+        </Anchors>
+        <Scripts>
+          <OnLoad>
+            _G[self:GetName() .. "Text"]:SetText("Highlight new results")
+          </OnLoad>
+        </Scripts>
+      </CheckButton>
+      
+      <CheckButton parentKey="KeysSearch" name="$parentKeysSearch" inherits="OptionsCheckButtonTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.HighlightNewResults" y="-20"/>
+        </Anchors>
+        <Scripts>
+          <OnLoad>
+            _G[self:GetName() .. "Text"]:SetText("Enable quick scan item cache")
+          </OnLoad>
+        </Scripts>
+      </CheckButton>
+      
+      <CheckButton parentKey="ShowNewItemsMessages" name="$parentShowNewItems" inherits="OptionsCheckButtonTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.KeysSearch" y="-4"/>
+        </Anchors>
+        <Scripts>
+          <OnLoad>
+            _G[self:GetName() .. "Text"]:SetText("Show new items messages")
+          </OnLoad>
+        </Scripts>
+      </CheckButton>
+    </Frames>
+  </Frame>
+</Ui>

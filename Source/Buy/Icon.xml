@@ -1,0 +1,47 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <!-- Item Icon Template - 3.3.5a compatible (no MaskTexture) -->
+  <Frame name="PointBlankSniperItemIconTemplate" virtual="true">
+    <Size y="50"/>
+    <Scripts>
+      <OnLoad>
+        -- Apply mixin manually for 3.3.5a
+        if PointBlankSniperItemIconMixin then
+          for k, v in pairs(PointBlankSniperItemIconMixin) do
+            self[k] = v
+          end
+        end
+      </OnLoad>
+      <OnEnter>
+        if self.OnEnter then self:OnEnter() end
+      </OnEnter>
+      <OnLeave>
+        if self.OnLeave then self:OnLeave() end
+      </OnLeave>
+    </Scripts>
+    <Layers>
+      <Layer level="BACKGROUND" textureSubLevel="2">
+        <Texture parentKey="Icon">
+          <Size x="50" y="50"/>
+          <Anchors>
+            <Anchor point="TOPLEFT"/>
+          </Anchors>
+        </Texture>
+      </Layer>
+      <Layer level="BACKGROUND" textureSubLevel="3">
+        <!-- Simple border instead of WhiteIconFrame which may not exist -->
+        <Texture parentKey="IconBorder" file="Interface\Buttons\UI-ActionButton-Border">
+          <Size x="62" y="62"/>
+          <Anchors>
+            <Anchor point="CENTER" relativeKey="$parent.Icon"/>
+          </Anchors>
+        </Texture>
+        <FontString parentKey="ItemNameText" inherits="GameFontNormalLarge">
+          <Anchors>
+            <Anchor point="TOPLEFT" relativePoint="TOPRIGHT" relativeKey="$parent.Icon" x="10" y="-5"/>
+            <Anchor point="BOTTOMRIGHT" relativePoint="TOPRIGHT" y="-60"/>
+          </Anchors>
+        </FontString>
+      </Layer>
+    </Layers>
+  </Frame>
+</Ui>

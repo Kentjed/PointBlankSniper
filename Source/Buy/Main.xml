@@ -1,0 +1,119 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <!-- Buy Frame - 3.3.5a Compatible -->
+  <Frame name="PointBlankSniperBuyFrameTemplate" virtual="true" enableMouse="true" hidden="true">
+    <Size x="280" y="300"/>
+    <Layers>
+      <Layer level="BACKGROUND">
+        <Texture setAllPoints="true">
+          <Color r="0.1" g="0.1" b="0.1" a="0.9"/>
+        </Texture>
+      </Layer>
+      <Layer level="BORDER">
+        <Texture name="$parentBorder">
+          <Anchors>
+            <Anchor point="TOPLEFT" x="-3" y="3"/>
+            <Anchor point="BOTTOMRIGHT" x="3" y="-3"/>
+          </Anchors>
+          <Color r="0.5" g="0.5" b="0.5" a="1"/>
+        </Texture>
+      </Layer>
+    </Layers>
+    <Scripts>
+      <OnLoad>
+        -- Apply mixin
+        if PointBlankSniperBuyFrameMixin then
+          for k, v in pairs(PointBlankSniperBuyFrameMixin) do
+            self[k] = v
+          end
+        end
+        if self.OnLoad then self:OnLoad() end
+      </OnLoad>
+      <OnEvent>
+        if self.OnEvent then self:OnEvent(event, ...) end
+      </OnEvent>
+      <OnHide>
+        if self.OnHide then self:OnHide() end
+      </OnHide>
+    </Scripts>
+    <Frames>
+      <!-- Item Icon -->
+      <Frame parentKey="Icon" name="$parentIcon" inherits="PointBlankSniperItemIconTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" x="20" y="-20"/>
+          <Anchor point="RIGHT" x="-20"/>
+        </Anchors>
+      </Frame>
+      
+      <!-- Price Display -->
+      <Frame>
+        <Layers>
+          <Layer level="ARTWORK">
+            <FontString parentKey="Price" name="$parentPrice" inherits="GameFontNormalLarge">
+              <Anchors>
+                <Anchor point="TOPLEFT" x="20" y="-90"/>
+              </Anchors>
+            </FontString>
+          </Layer>
+        </Layers>
+      </Frame>
+      
+      <!-- Buy Button -->
+      <Button parentKey="BuyButton" name="$parentBuyButton" inherits="UIPanelButtonTemplate">
+        <Size x="200" y="26"/>
+        <Anchors>
+          <Anchor point="TOPLEFT" x="20" y="-120"/>
+        </Anchors>
+        <Scripts>
+          <OnClick>self:GetParent():BuyNow()</OnClick>
+        </Scripts>
+      </Button>
+      
+      <!-- View in AH Button -->
+      <Button parentKey="NormalSearch" name="$parentNormalSearch" inherits="UIPanelButtonTemplate" text="View in AH">
+        <Size x="200" y="22"/>
+        <Anchors>
+          <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.BuyButton" y="-5"/>
+        </Anchors>
+        <Scripts>
+          <OnClick>self:GetParent():ViewAll()</OnClick>
+        </Scripts>
+      </Button>
+      
+      <!-- Name Search Button -->
+      <Button parentKey="NameSearchButton" name="$parentNameSearch" inherits="UIPanelButtonTemplate" text="Search by Name">
+        <Size x="200" y="22"/>
+        <Anchors>
+          <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.NormalSearch" y="-5"/>
+        </Anchors>
+        <Scripts>
+          <OnClick>self:GetParent():NameSearch()</OnClick>
+        </Scripts>
+      </Button>
+      
+      <!-- Search Term Display -->
+      <Frame>
+        <Layers>
+          <Layer level="ARTWORK">
+            <FontString parentKey="SearchTerm" name="$parentSearchTerm" inherits="GameFontNormalSmall" justifyH="LEFT">
+              <Size x="240" y="0"/>
+              <Anchors>
+                <Anchor point="BOTTOMLEFT" x="20" y="50"/>
+              </Anchors>
+            </FontString>
+          </Layer>
+        </Layers>
+      </Frame>
+      
+      <!-- Remove Search Term Button -->
+      <Button parentKey="RemoveSearchTermButton" name="$parentRemoveSearchTerm" inherits="UIPanelButtonTemplate" text="Remove from List">
+        <Size x="200" y="22"/>
+        <Anchors>
+          <Anchor point="BOTTOMLEFT" x="20" y="15"/>
+        </Anchors>
+        <Scripts>
+          <OnClick>self:GetParent():RemoveSearchTerm()</OnClick>
+        </Scripts>
+      </Button>
+    </Frames>
+  </Frame>
+</Ui>

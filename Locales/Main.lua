@@ -1,0 +1,2 @@
+-- Localization initialization
+POINT_BLANK_SNIPER_LOCALES = POINT_BLANK_SNIPER_LOCALES or {}

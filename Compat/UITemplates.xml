@@ -1,0 +1,199 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!--
+        UI Templates for WotLK 3.3.5a compatibility
+        
+        This replaces modern templates that don't exist in 3.3.5a:
+        - AuctionatorDropDown -> Simple dropdown
+        - AuctionatorResultsListingTemplate -> ScrollFrame
+        - etc.
+    -->
+
+    <!-- Simple Dropdown Template -->
+    <Frame name="PBS_DropDownTemplate" virtual="true">
+        <Size x="180" y="32"/>
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture name="$parentLeft" file="Interface\Glues\CharacterCreate\CharacterCreate-LabelFrame">
+                    <Size x="25" y="64"/>
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="0" y="17"/>
+                    </Anchors>
+                    <TexCoords left="0" right="0.1953125" top="0" bottom="1"/>
+                </Texture>
+                <Texture name="$parentMiddle" file="Interface\Glues\CharacterCreate\CharacterCreate-LabelFrame">
+                    <Size x="115" y="64"/>
+                    <Anchors>
+                        <Anchor point="LEFT" relativePoint="RIGHT" relativeTo="$parentLeft"/>
+                    </Anchors>
+                    <TexCoords left="0.1953125" right="0.8046875" top="0" bottom="1"/>
+                </Texture>
+                <Texture name="$parentRight" file="Interface\Glues\CharacterCreate\CharacterCreate-LabelFrame">
+                    <Size x="25" y="64"/>
+                    <Anchors>
+                        <Anchor point="LEFT" relativePoint="RIGHT" relativeTo="$parentMiddle"/>
+                    </Anchors>
+                    <TexCoords left="0.8046875" right="1" top="0" bottom="1"/>
+                </Texture>
+            </Layer>
+            <Layer level="ARTWORK">
+                <FontString name="$parentText" inherits="GameFontHighlightSmall" parentKey="Text">
+                    <Size x="0" y="10"/>
+                    <Anchors>
+                        <Anchor point="RIGHT" x="-43"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+        <Frames>
+            <Button name="$parentButton" parentKey="Button">
+                <Size x="24" y="24"/>
+                <Anchors>
+                    <Anchor point="TOPRIGHT" x="-16" y="-7"/>
+                </Anchors>
+                <NormalTexture file="Interface\ChatFrame\UI-ChatIcon-ScrollDown-Up">
+                    <Size x="24" y="24"/>
+                    <Anchors>
+                        <Anchor point="RIGHT"/>
+                    </Anchors>
+                </NormalTexture>
+                <PushedTexture file="Interface\ChatFrame\UI-ChatIcon-ScrollDown-Down">
+                    <Size x="24" y="24"/>
+                    <Anchors>
+                        <Anchor point="RIGHT"/>
+                    </Anchors>
+                </PushedTexture>
+                <HighlightTexture file="Interface\Buttons\UI-Common-MouseHilight" alphaMode="ADD">
+                    <Size x="24" y="24"/>
+                    <Anchors>
+                        <Anchor point="RIGHT"/>
+                    </Anchors>
+                </HighlightTexture>
+            </Button>
+        </Frames>
+    </Frame>
+
+    <!-- Simple Checkbox Template -->
+    <CheckButton name="PBS_CheckboxTemplate" virtual="true" inherits="OptionsBaseCheckButtonTemplate">
+        <Layers>
+            <Layer level="ARTWORK">
+                <FontString name="$parentLabel" parentKey="Label" inherits="GameFontNormal">
+                    <Anchors>
+                        <Anchor point="LEFT" relativePoint="RIGHT" x="5"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </CheckButton>
+
+    <!-- Simple Results Row Template -->
+    <Button name="PBS_ResultsRowTemplate" virtual="true">
+        <Size x="0" y="20"/>
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture parentKey="Stripe" setAllPoints="true" alpha="0.3">
+                    <Color r="0.9" g="0.9" b="1"/>
+                </Texture>
+            </Layer>
+            <Layer level="ARTWORK">
+                <FontString parentKey="Price" inherits="GameFontNormalSmall" justifyH="LEFT">
+                    <Size x="100" y="20"/>
+                    <Anchors>
+                        <Anchor point="LEFT" x="5"/>
+                    </Anchors>
+                </FontString>
+                <FontString parentKey="Name" inherits="GameFontNormalSmall" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" x="110"/>
+                        <Anchor point="RIGHT" x="-5"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+            <Layer level="HIGHLIGHT">
+                <Texture parentKey="SelectedHighlight" setAllPoints="true" alphaMode="ADD">
+                    <Color r="0.3" g="0.3" b="0"/>
+                </Texture>
+            </Layer>
+        </Layers>
+        <HighlightTexture alphaMode="ADD">
+            <Color r="0.1" g="0.1" b="0.4"/>
+        </HighlightTexture>
+        <Scripts>
+            <OnEnter>
+                self.SelectedHighlight:Show()
+            </OnEnter>
+            <OnLeave>
+                if not self.selected then
+                    self.SelectedHighlight:Hide()
+                end
+            </OnLeave>
+        </Scripts>
+    </Button>
+
+    <!-- Results Listing (ScrollFrame) Template -->
+    <ScrollFrame name="PBS_ResultsListingTemplate" virtual="true" inherits="FauxScrollFrameTemplate">
+        <Anchors>
+            <Anchor point="TOPLEFT"/>
+            <Anchor point="BOTTOMRIGHT"/>
+        </Anchors>
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture setAllPoints="true">
+                    <Color r="0" g="0" b="0" a="0.3"/>
+                </Texture>
+            </Layer>
+            <Layer level="ARTWORK">
+                <FontString name="$parentHeader" inherits="GameFontNormal" text="Results">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="5" y="15"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+        <ScrollChild>
+            <Frame>
+                <Size x="1" y="1"/>
+            </Frame>
+        </ScrollChild>
+    </ScrollFrame>
+
+    <!-- Configuration Heading -->
+    <Frame name="PBS_ConfigHeadingTemplate" virtual="true">
+        <Size x="0" y="30"/>
+        <Layers>
+            <Layer level="ARTWORK">
+                <FontString name="$parentText" parentKey="Text" inherits="GameFontNormalLarge" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="10" y="-10"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </Frame>
+
+    <!-- Radio Button Template -->
+    <CheckButton name="PBS_RadioButtonTemplate" virtual="true">
+        <Size x="20" y="20"/>
+        <Layers>
+            <Layer level="ARTWORK">
+                <FontString name="$parentLabel" parentKey="Label" inherits="GameFontNormalSmall" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" relativePoint="RIGHT" x="5"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+        <NormalTexture file="Interface\Buttons\UI-RadioButton">
+            <Size x="16" y="16"/>
+            <TexCoords left="0" right="0.25" top="0" bottom="1"/>
+        </NormalTexture>
+        <HighlightTexture file="Interface\Buttons\UI-RadioButton" alphaMode="ADD">
+            <Size x="16" y="16"/>
+            <TexCoords left="0.5" right="0.75" top="0" bottom="1"/>
+        </HighlightTexture>
+        <CheckedTexture file="Interface\Buttons\UI-RadioButton">
+            <Size x="16" y="16"/>
+            <TexCoords left="0.25" right="0.5" top="0" bottom="1"/>
+        </CheckedTexture>
+    </CheckButton>
+
+</Ui>

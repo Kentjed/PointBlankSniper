@@ -1,0 +1,19 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <!-- Item Key Cache Core Frame - 3.3.5a compatible -->
+  <Frame name="PointBlankSniperDataCoreFrame" parent="UIParent">
+    <Scripts>
+      <OnLoad>
+        -- Apply mixin
+        if PointBlankSniperDataCoreFrameMixin then
+          for k, v in pairs(PointBlankSniperDataCoreFrameMixin) do
+            self[k] = v
+          end
+        end
+        if self.OnLoad then self:OnLoad() end
+      </OnLoad>
+      <OnEvent>
+        if self.OnEvent then self:OnEvent(event, ...) end
+      </OnEvent>
+    </Scripts>
+  </Frame>
+</Ui>
